@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout_admin}">
+<head>
+    <title th:text="${category.isEdit} ? 'Edit Category' : 'Add Category'">Add/Edit Category</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div class="container-fluid">
+            <!-- Header -->
+            <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                <h1 class="h3 mb-0 text-gray-800">
+                    <i th:class="${category.isEdit} ? 'fas fa-edit' : 'fas fa-plus'" class="me-2"></i>
+                    <span th:text="${category.isEdit} ? 'Edit Category' : 'Add New Category'">Add New Category</span>
+                </h1>
+                <a th:href="@{/admin/categories/searchpaginated}" class="btn btn-secondary btn-sm">
+                    <i class="fas fa-arrow-left fa-sm me-1"></i> Back to List
+                </a>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0">
+                                <i th:class="${category.isEdit} ? 'fas fa-edit' : 'fas fa-plus'" class="me-2"></i>
+                                <span th:text="${category.isEdit} ? 'Edit Category' : 'Add New Category'">Add New Category</span>
+                            </h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <form th:action="@{/admin/categories/saveOrUpdate}" method="POST" th:object="${category}" novalidate>
+                                <!-- Category ID (only for edit) -->
+                                <div class="mb-3" th:if="${category.isEdit}">
+                                    <label for="categoryId" class="form-label fw-bold">
+                                        <i class="fas fa-hashtag me-1"></i>
+                                        Category ID:
+                                    </label>
+                                    <input type="text" readonly="readonly" class="form-control bg-light" 
+                                           th:field="*{categoryId}" id="categoryId"/>
+                                </div>
+                                
+                                <!-- Category Name -->
+                                <div class="mb-4">
+                                    <label for="name" class="form-label fw-bold required">
+                                        <i class="fas fa-tag me-1"></i>
+                                        Category Name:
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" 
+                                           th:field="*{name}" id="name" 
+                                           placeholder="Enter category name..."
+                                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''"/>
+                                    <div th:if="${#fields.hasErrors('name')}" class="invalid-feedback">
+                                        <i class="fas fa-exclamation-triangle me-1"></i>
+                                        <span th:errors="*{name}"></span>
+                                    </div>
+                                    <div class="form-text">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Enter a unique and descriptive category name
+                                    </div>
+                                </div>
+                                
+                                <!-- Hidden field for isEdit -->
+                                <input type="hidden" th:field="*{isEdit}"/>
+                                
+                                <!-- Action Buttons -->
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <a th:href="@{/admin/categories/searchpaginated}" class="btn btn-outline-secondary btn-lg">
+                                        <i class="fas fa-arrow-left me-2"></i>
+                                        Back to List
+                                    </a>
+                                    <div>
+                                        <button type="reset" class="btn btn-outline-warning btn-lg me-2">
+                                            <i class="fas fa-undo me-2"></i>
+                                            Reset
+                                        </button>
+                                        <button type="submit" class="btn btn-success btn-lg">
+                                            <i class="fas fa-save me-2"></i>
+                                            <span th:text="${category.isEdit} ? 'Update' : 'Save'">Save</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Help Section -->
+                    <div class="card mt-4 border-info">
+                        <div class="card-body bg-light">
+                            <h6 class="card-title text-info">
+                                <i class="fas fa-lightbulb me-2"></i>Tips
+                            </h6>
+                            <ul class="mb-0 text-muted">
+                                <li>Category name should be unique and descriptive</li>
+                                <li>Use meaningful names that customers can easily understand</li>
+                                <li>Avoid special characters in category names</li>
+                                <li th:if="${category.isEdit}">Editing this category will affect all associated products</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Page specific scripts -->
+    <th:block layout:fragment="scripts">
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Focus on category name input
+                document.getElementById('name').focus();
+                
+                // Form validation
+                const form = document.querySelector('form');
+                const nameInput = document.getElementById('name');
+                
+                form.addEventListener('submit', function(e) {
+                    if (nameInput.value.trim().length < 2) {
+                        e.preventDefault();
+                        nameInput.classList.add('is-invalid');
+                        
+                        // Remove existing error message
+                        const existingError = nameInput.parentNode.querySelector('.custom-error');
+                        if (existingError) {
+                            existingError.remove();
+                        }
+                        
+                        // Add custom error message
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'invalid-feedback custom-error';
+                        errorDiv.innerHTML = '<i class="fas fa-exclamation-triangle me-1"></i>Category name must be at least 2 characters long';
+                        nameInput.parentNode.appendChild(errorDiv);
+                    }
+                });
+                
+                // Remove validation error on input
+                nameInput.addEventListener('input', function() {
+                    if (this.value.trim().length >= 2) {
+                        this.classList.remove('is-invalid');
+                        const customError = this.parentNode.querySelector('.custom-error');
+                        if (customError) {
+                            customError.remove();
+                        }
+                    }
+                });
+            });
+        </script>
+    </th:block>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{web/layout}">
+<head>
+    <title th:text="#{iotstar.common.home}">Home</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="display-4 fw-bold mb-4">
+                            <span th:text="#{iotstar.message.hello}">Welcome to TMDTApp</span>
+                        </h1>
+                        <p class="lead mb-4">Discover amazing products at unbeatable prices. Shop with confidence and enjoy fast, reliable delivery.</p>
+                        <div class="d-flex gap-3">
+                            <a href="#categories" class="btn btn-primary-custom btn-lg px-4">
+                                <i class="fas fa-shopping-bag me-2"></i>Shop Now
+                            </a>
+                            <a href="#about" class="btn btn-outline-light btn-lg px-4">
+                                <i class="fas fa-info-circle me-2"></i>Learn More
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <img src="/images/hero-shopping.svg" alt="Shopping" class="img-fluid" style="max-height: 400px;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row text-center mb-5">
+                    <div class="col-lg-12">
+                        <h2 class="display-5 fw-bold text-primary">Why Choose IOTSTAR?</h2>
+                        <p class="lead text-muted">Experience the best online shopping with our premium features</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-shipping-fast fa-2x"></i>
+                            </div>
+                            <h5>Fast Delivery</h5>
+                            <p class="text-muted">Free shipping on orders over $50. Get your products delivered within 24-48 hours.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-shield-alt fa-2x"></i>
+                            </div>
+                            <h5>Secure Payment</h5>
+                            <p class="text-muted">Your payment information is protected with industry-standard encryption technology.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-headset fa-2x"></i>
+                            </div>
+                            <h5>24/7 Support</h5>
+                            <p class="text-muted">Our customer service team is available round the clock to assist you.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories" class="py-5">
+            <div class="container">
+                <div class="row text-center mb-5">
+                    <div class="col-lg-12">
+                        <h2 class="display-5 fw-bold text-primary" th:text="#{iotstar.common.categories}">Categories</h2>
+                        <p class="lead text-muted">Browse our wide range of product categories</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card category-card h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="bg-primary bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-laptop fa-2x"></i>
+                                </div>
+                                <h5 class="card-title">Electronics</h5>
+                                <p class="card-text text-muted">Smartphones, laptops, tablets and more</p>
+                                <a href="#" class="btn btn-outline-primary">
+                                    <span th:text="#{iotstar.action.view}">View</span>
+                                    <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card category-card h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="bg-success bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-tshirt fa-2x"></i>
+                                </div>
+                                <h5 class="card-title">Fashion</h5>
+                                <p class="card-text text-muted">Trendy clothing and accessories</p>
+                                <a href="#" class="btn btn-outline-success">
+                                    <span th:text="#{iotstar.action.view}">View</span>
+                                    <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card category-card h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="bg-info bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-book fa-2x"></i>
+                                </div>
+                                <h5 class="card-title">Books</h5>
+                                <p class="card-text text-muted">Educational and entertainment books</p>
+                                <a href="#" class="btn btn-outline-info">
+                                    <span th:text="#{iotstar.action.view}">View</span>
+                                    <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card category-card h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="bg-warning bg-gradient text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-dumbbell fa-2x"></i>
+                                </div>
+                                <h5 class="card-title">Sports</h5>
+                                <p class="card-text text-muted">Fitness equipment and sportswear</p>
+                                <a href="#" class="btn btn-outline-warning">
+                                    <span th:text="#{iotstar.action.view}">View</span>
+                                    <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="py-5 bg-primary text-white">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h3 class="fw-bold mb-3">Stay Updated!</h3>
+                        <p class="mb-0">Subscribe to our newsletter and get the latest deals and offers delivered to your inbox.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <form class="d-flex gap-3">
+                            <input type="email" class="form-control form-control-lg" placeholder="Enter your email address">
+                            <button type="submit" class="btn btn-warning btn-lg px-4">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Page specific scripts -->
+    <th:block layout:fragment="scripts">
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Animate category cards on scroll
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+                
+                const observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }
+                    });
+                }, observerOptions);
+                
+                // Observe category cards
+                document.querySelectorAll('.category-card').forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    card.style.transition = 'all 0.6s ease-out';
+                    observer.observe(card);
+                });
+            });
+        </script>
+    </th:block>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout_admin}">
+<head>
+    <title th:text="#{iotstar.common.dashboard}">Dashboard</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <!-- Welcome Section -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="jumbotron bg-gradient text-white rounded" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="container-fluid py-5">
+                        <h1 class="display-4">
+                            <i class="fas fa-tachometer-alt me-3"></i>
+                            <span th:text="#{iotstar.message.hello}">Welcome to TMDTApp</span>
+                        </h1>
+                        <p class="lead">Manage your e-commerce platform with ease</p>
+                        <hr class="my-4" style="border-color: rgba(255,255,255,0.3);">
+                        <p>Quick access to all administrative functions</p>
+                        <a class="btn btn-light btn-lg" th:href="@{/admin/categories}" role="button">
+                            <i class="fas fa-rocket me-2"></i>Get Started
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    <span th:text="#{iotstar.common.categories}">Categories</span>
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">12</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-list fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    <span th:text="#{iotstar.common.products}">Products</span>
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">156</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-box fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                    <span th:text="#{iotstar.common.users}">Users</span>
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">1,247</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-users fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-warning shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Orders</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">89</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-shopping-cart fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-bolt me-2"></i>Quick Actions
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <a th:href="@{/admin/categories/add}" class="btn btn-success w-100 btn-lg">
+                                    <i class="fas fa-plus fa-2x d-block mb-2"></i>
+                                    <span th:text="#{iotstar.category.add}">Add Category</span>
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a th:href="@{/admin/categories}" class="btn btn-info w-100 btn-lg">
+                                    <i class="fas fa-list fa-2x d-block mb-2"></i>
+                                    <span th:text="#{iotstar.category.list}">View Categories</span>
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a th:href="@{/admin/products}" class="btn btn-warning w-100 btn-lg">
+                                    <i class="fas fa-box fa-2x d-block mb-2"></i>
+                                    <span th:text="#{iotstar.common.products}">Products</span>
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a th:href="@{/admin/users}" class="btn btn-secondary w-100 btn-lg">
+                                    <i class="fas fa-users fa-2x d-block mb-2"></i>
+                                    <span th:text="#{iotstar.common.users}">Users</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activities -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">
+                            <i class="fas fa-clock me-2"></i>Recent Activities
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <div class="timeline-item mb-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-plus-circle text-success"></i>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mb-1">New category added</h6>
+                                        <p class="text-muted mb-0">Electronics category was created successfully</p>
+                                        <small class="text-muted">2 hours ago</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item mb-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-edit text-warning"></i>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mb-1">Category updated</h6>
+                                        <p class="text-muted mb-0">Fashion category name was modified</p>
+                                        <small class="text-muted">5 hours ago</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timeline-item mb-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-trash text-danger"></i>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="mb-1">Category removed</h6>
+                                        <p class="text-muted mb-0">Outdated category was deleted</p>
+                                        <small class="text-muted">1 day ago</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card shadow">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-pie me-2"></i>System Status
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="text-muted">Database</span>
+                                <span class="text-success"><i class="fas fa-check-circle"></i> Online</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="text-muted">Cache</span>
+                                <span class="text-success"><i class="fas fa-check-circle"></i> Active</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="text-muted">Storage</span>
+                                <span class="text-warning"><i class="fas fa-exclamation-triangle"></i> 75% Used</span>
+                            </div>
+                            <div class="progress" style="height: 5px;">
+                                <div class="progress-bar bg-warning" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="text-muted">Memory</span>
+                                <span class="text-info"><i class="fas fa-info-circle"></i> 45% Used</span>
+                            </div>
+                            <div class="progress" style="height: 5px;">
+                                <div class="progress-bar bg-info" style="width: 45%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Page specific styles -->
+    <th:block layout:fragment="styles">
+        <style>
+            .border-left-primary {
+                border-left: 0.25rem solid #4e73df !important;
+            }
+            .border-left-success {
+                border-left: 0.25rem solid #1cc88a !important;
+            }
+            .border-left-info {
+                border-left: 0.25rem solid #36b9cc !important;
+            }
+            .border-left-warning {
+                border-left: 0.25rem solid #f6c23e !important;
+            }
+            .timeline-item {
+                border-left: 2px solid #e3e6f0;
+                padding-left: 1rem;
+                position: relative;
+            }
+            .timeline-item:last-child {
+                border-left: none;
+            }
+        </style>
+    </th:block>
+</body>
+</html>
